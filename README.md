@@ -39,15 +39,28 @@ particules autour du point visé.
 
 Utilisé sur : **Opale**.
 
-## Commandes et permissions
+## Dépendances
 
-| Commande | Permission | Effet |
-| --- | --- | --- |
-| `/shinviworldborder reload` | `shinviworldborder.admin.reload` (op) | Recharge `config.yml`, `messages.yml` et `borderdata.yml`. Un fichier invalide annule le rechargement et garde l'ancienne configuration. |
-| `/shinviworldborder info [monde]` | `shinviworldborder.admin.info` (op) | Bordure réelle de chaque monde (le worldborder natif est masqué à la taille maximale) et réglages actifs. |
-| | `shinviworldborder.admin` (op) | Parent des deux permissions précédentes. |
-| | `shinviworldborder.bypass` | Traverser les bordures. Le mode bypass de SuperiorSkyblock2 ouvre aussi les bordures d'îles. |
-| | `shinviworldborder.margin.<nom>` | Marge d'île élargie, définie dans `islands.margins` (SkyHand : `vip` 2 blocs, `vipplus` 5, `vipelite` 10). |
+- Optionnelles : `SuperiorSkyblock2` (bordures d'îles)
+
+## Commandes
+
+| Commande | Alias | Description | Permission |
+|---|---|---|---|
+| `/shinviworldborder reload` | — | Recharge `config.yml`, `messages.yml` et `borderdata.yml`. Un fichier invalide annule le rechargement et garde l'ancienne configuration. | `shinviworldborder.admin.reload` |
+| `/shinviworldborder info [monde]` | — | Bordure réelle de chaque monde (le worldborder natif est masqué à la taille maximale) et réglages actifs. | `shinviworldborder.admin.info` |
+
+## Permissions
+
+| Permission | Description | Par défaut |
+|---|---|---|
+| `shinviworldborder.admin` | Toutes les commandes d'administration (parent des deux permissions suivantes). | `op` |
+| `shinviworldborder.admin.reload` | `/shinviworldborder reload`. | `false` |
+| `shinviworldborder.admin.info` | `/shinviworldborder info`. | `false` |
+| `shinviworldborder.bypass` | Traverser les bordures des mondes et des îles. Le mode bypass de SuperiorSkyblock2 ouvre aussi les bordures d'îles. | `false` |
+| `shinviworldborder.margin.vip` | Marge d'île élargie du palier `vip` (`islands.margins.vip`). Un nœud par clé de `islands.margins`. | `op` |
+| `shinviworldborder.margin.vipplus` | Marge d'île élargie du palier `vipplus` (`islands.margins.vipplus`). | `op` |
+| `shinviworldborder.margin.vipelite` | Marge d'île élargie du palier `vipelite` (`islands.margins.vipelite`). | `op` |
 
 ## Configuration
 
