@@ -14,6 +14,8 @@
 
 ## Présentation
 
+Bordures invisibles des mondes et des îles, signalées par un mur de particules.
+
 Le mur bleu du worldborder vanilla est trop voyant, une bordure sans aucun repère ne l'est pas assez.
 SHInviWorldborder garde la bordure mais la rend invisible : un nuage de particules rouges apparaît sur
 le mur quand un joueur s'en approche, et s'épaissit à mesure qu'il s'en rapproche.
