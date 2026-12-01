@@ -28,3 +28,7 @@ info-world: '&8• &e{world} &8» &7centre &e{x}&7, &e{z} &8| &7taille &e{size} 
 info-world-none: '&8• &e{world} &8» &7aucune bordure'
 info-unknown-world: '&7&l« &c&lSH &8&l» &7Monde &c{world} &7introuvable.'
 info-settings: '&8• &7Bordures de monde &e{worlds}&7, d''île &e{islands} &8| &7marge d''île &e{margin} &7bloc(s), paliers : &e{tiers}'
+# Mots insérés dans info-settings : {worlds} et {islands} selon l'état des bordures, {tiers} sans palier de marge.
+info-enabled: 'activées'
+info-disabled: 'désactivées'
+info-tiers-none: '-'

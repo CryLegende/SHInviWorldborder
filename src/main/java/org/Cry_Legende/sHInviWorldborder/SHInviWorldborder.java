@@ -67,10 +67,6 @@ public class SHInviWorldborder extends JavaPlugin implements TabCompleter {
 
     @Override
     public void onEnable() {
-        saveDefaultConfig();
-        if (!new File(getDataFolder(), "messages.yml").exists()) {
-            saveResource("messages.yml", false);
-        }
         YamlConfiguration borderData;
         try {
             Loaded loaded = readFiles();
@@ -203,29 +199,42 @@ public class SHInviWorldborder extends JavaPlugin implements TabCompleter {
         }
     }
 
-    /** config.yml, messages.yml et borderdata.yml lus strictement (erreur de syntaxe signalée), complétés par le jar. */
+    /**
+     * config.yml, messages.yml et borderdata.yml lus strictement (erreur de syntaxe signalée). config.yml et
+     * messages.yml reçoivent les options nouvelles du jar ; les paliers de marge d'île ne reçoivent jamais ses exemples.
+     */
     private Loaded readFiles() throws ConfigException {
-        YamlConfiguration config = readYaml("config.yml", true);
-        YamlConfiguration loadedMessages = readYaml("messages.yml", true);
-        YamlConfiguration borderData = readYaml("borderdata.yml", false);
+        YamlConfiguration config = readSettings("config.yml", "islands.margins");
+        YamlConfiguration loadedMessages = readSettings("messages.yml");
+        YamlConfiguration borderData = readData("borderdata.yml");
         return new Loaded(Settings.load(config, getLogger()), new Messages(loadedMessages), borderData);
     }
 
-    private YamlConfiguration readYaml(String name, boolean withBundledDefaults) throws ConfigException {
+    private YamlConfiguration readSettings(String name, String... content) throws ConfigException {
+        try {
+            return FichierConfig.charger(this, name, content);
+        } catch (IOException | InvalidConfigurationException e) {
+            throw new ConfigException(name, reason(name, e));
+        }
+    }
+
+    private YamlConfiguration readData(String name) throws ConfigException {
         YamlConfiguration yaml = new YamlConfiguration();
         File file = new File(getDataFolder(), name);
-        if (file.exists() || withBundledDefaults) {
+        if (file.exists()) {
             try {
                 yaml.load(file);
             } catch (IOException | InvalidConfigurationException e) {
-                String reason = e.getMessage() == null ? e.toString() : e.getMessage().lines().findFirst().orElse("");
-                throw new ConfigException(name, reason);
+                throw new ConfigException(name, reason(name, e));
             }
         }
-        if (withBundledDefaults) {
-            yaml.setDefaults(bundled(name));
-        }
         return yaml;
+    }
+
+    /** Première ligne de l'erreur, sans le nom du fichier déjà donné à part. */
+    private static String reason(String name, Exception e) {
+        String reason = e.getMessage() == null ? e.toString() : e.getMessage().lines().findFirst().orElse("");
+        return reason.startsWith(name + " : ") ? reason.substring(name.length() + 3) : reason;
     }
 
     private YamlConfiguration bundled(String name) {
@@ -330,11 +339,11 @@ public class SHInviWorldborder extends JavaPlugin implements TabCompleter {
         }
         messages.send(sender, "info-settings",
                 "worlds", state(worldSettings.enabled()), "islands", state(islandSettings.enabled()),
-                "margin", format(islandSettings.margin()), "tiers", tiers.isEmpty() ? "-" : String.join(", ", tiers));
+                "margin", format(islandSettings.margin()), "tiers", tiers.isEmpty() ? messages.text("info-tiers-none") : String.join(", ", tiers));
     }
 
     private String state(boolean enabled) {
-        return enabled ? "activées" : "désactivées";
+        return messages.text(enabled ? "info-enabled" : "info-disabled");
     }
 
     private static String format(double value) {

@@ -17,9 +17,15 @@ final class Messages {
         this.file = file;
     }
 
+    /** Texte brut de « key » (codes & non appliqués) ; une clé absente du fichier prend le texte du jar. */
+    String text(String key) {
+        String text = file.getString(key);
+        return text == null ? "" : text;
+    }
+
     /** Envoie le message « key », chaque paire de « replacements » remplaçant {nom} par sa valeur. */
     void send(CommandSender to, String key, String... replacements) {
-        String text = file.getString(key, "");
+        String text = text(key);
         if (text.isEmpty()) {
             return;
         }
