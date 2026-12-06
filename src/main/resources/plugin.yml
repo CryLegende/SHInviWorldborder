@@ -1,7 +1,7 @@
 name: SHInviWorldborder
 version: '${project.version}'
 main: org.Cry_Legende.sHInviWorldborder.SHInviWorldborder
-api-version: '1.20'
+api-version: '1.21'
 author: Cry_Legende
 description: Bordures invisibles des mondes et des îles, signalées par un mur de particules.
 softdepend: [SuperiorSkyblock2]
